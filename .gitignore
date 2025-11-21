@@ -1,0 +1,21 @@
+# --- Secrets (NEVER PUSH THESE) ---
+.env
+.env.local
+
+# --- Python Cache ---
+__pycache__/
+*.pyc
+
+# --- Data & Databases (Too large for GitHub) ---
+data/
+food_vector_db/
+chroma_data/
+food_chatbot.log
+chatbot.log
+
+# --- System Files ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+.docker/

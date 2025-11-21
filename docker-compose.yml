@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # 1. The Chatbot API (FastAPI)
+  api:
+    build: .
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./data:/app/data  # Share data folder
+      - ./food_vector_db:/app/food_vector_db
+    environment:
+      - CHROMA_HOST=chromadb
+      - API_PORT=8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - chromadb
+
+  # 2. The Background Worker (Scheduler/Scraper)
+  worker:
+    build: .
+    # Runs the scheduler script instead of the API
+    command: python scheduler.py 
+    volumes:
+      - ./data:/app/data  # Share data folder so API sees new files
+      - ./logs:/app/logs
+    environment:
+      - CHROMA_HOST=chromadb
+    depends_on:
+      - chromadb
+
+  # 3. Vector Database
+  chromadb:
+    image: chromadb/chroma
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./chroma_data:/chroma/chroma
